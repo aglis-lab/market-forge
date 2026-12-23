@@ -121,7 +121,9 @@ fn bench_perf_cancel(c: &mut Criterion) {
             b.iter_custom(|iters| {
                 insert_only(&mut book, &orders);
                 let start = Instant::now();
-                cancel_only(&mut book, &orders);
+                for _ in 0..iters {
+                    cancel_only(&mut book, &orders);
+                }
                 start.elapsed()
             })
         });
